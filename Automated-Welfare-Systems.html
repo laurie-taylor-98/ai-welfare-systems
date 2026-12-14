@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Laurie Taylor">
+
+<title>Automated Welfare Systems</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-c0a72e0dfc18101eae5706e40619643f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: #FFFFFF;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: #FFFFFF;
+background: #17324D;
+      }
+</style>
+<script src="index_files/libs/quarto-diagram/mermaid.min.js"></script>
+<script src="index_files/libs/quarto-diagram/mermaid-init.js"></script>
+<link href="index_files/libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+</head>
+
+<body class="quarto-light">
+
+<header id="title-block-header" class="quarto-title-block default toc-left page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Automated Welfare Systems</h1>
+            <p class="subtitle lead">Efficiency, Risk and Accountability in the Digital Welfare State</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Laurie Taylor </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">2 Dec 2025</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
+  <li><a href="#what-are-automated-welfare-systems-and-where-are-they-used" id="toc-what-are-automated-welfare-systems-and-where-are-they-used" class="nav-link" data-scroll-target="#what-are-automated-welfare-systems-and-where-are-they-used"><span class="header-section-number">2</span> What are automated welfare systems, and where are they used?</a>
+  <ul class="collapse">
+  <li><a href="#three-functional-categories" id="toc-three-functional-categories" class="nav-link" data-scroll-target="#three-functional-categories"><span class="header-section-number">2.1</span> Three functional categories</a></li>
+  <li><a href="#international-examples" id="toc-international-examples" class="nav-link" data-scroll-target="#international-examples"><span class="header-section-number">2.2</span> International examples</a></li>
+  </ul></li>
+  <li><a href="#which-algorithms-may-be-used-and-how-do-they-work" id="toc-which-algorithms-may-be-used-and-how-do-they-work" class="nav-link" data-scroll-target="#which-algorithms-may-be-used-and-how-do-they-work"><span class="header-section-number">3</span> Which algorithms may be used, and how do they work?</a>
+  <ul class="collapse">
+  <li><a href="#supervised-learning-predicting-from-labelled-examples" id="toc-supervised-learning-predicting-from-labelled-examples" class="nav-link" data-scroll-target="#supervised-learning-predicting-from-labelled-examples"><span class="header-section-number">3.1</span> Supervised learning: predicting from labelled examples</a></li>
+  <li><a href="#unsupervised-learning-identifying-patterns-without-labelled-outcomes" id="toc-unsupervised-learning-identifying-patterns-without-labelled-outcomes" class="nav-link" data-scroll-target="#unsupervised-learning-identifying-patterns-without-labelled-outcomes"><span class="header-section-number">3.2</span> Unsupervised learning: identifying patterns without labelled outcomes</a></li>
+  <li><a href="#comparing-the-main-algorithm-families" id="toc-comparing-the-main-algorithm-families" class="nav-link" data-scroll-target="#comparing-the-main-algorithm-families"><span class="header-section-number">3.3</span> Comparing the main algorithm families</a></li>
+  <li><a href="#from-data-to-administrative-action" id="toc-from-data-to-administrative-action" class="nav-link" data-scroll-target="#from-data-to-administrative-action"><span class="header-section-number">3.4</span> From data to administrative action</a></li>
+  </ul></li>
+  <li><a href="#what-assumptions-are-embedded-in-these-models-and-are-they-fair" id="toc-what-assumptions-are-embedded-in-these-models-and-are-they-fair" class="nav-link" data-scroll-target="#what-assumptions-are-embedded-in-these-models-and-are-they-fair"><span class="header-section-number">4</span> What assumptions are embedded in these models, and are they fair?</a>
+  <ul class="collapse">
+  <li><a href="#risk-poverty-and-the-rotterdam-suspicion-machine" id="toc-risk-poverty-and-the-rotterdam-suspicion-machine" class="nav-link" data-scroll-target="#risk-poverty-and-the-rotterdam-suspicion-machine"><span class="header-section-number">4.1</span> Risk, poverty and the Rotterdam “Suspicion Machine”</a></li>
+  <li><a href="#nationality-administrative-irregularity-and-the-dutch-childcare-benefits-scandal" id="toc-nationality-administrative-irregularity-and-the-dutch-childcare-benefits-scandal" class="nav-link" data-scroll-target="#nationality-administrative-irregularity-and-the-dutch-childcare-benefits-scandal"><span class="header-section-number">4.2</span> Nationality, administrative irregularity and the Dutch childcare-benefits scandal</a></li>
+  <li><a href="#wider-assumptions-about-welfare-and-the-role-of-the-state" id="toc-wider-assumptions-about-welfare-and-the-role-of-the-state" class="nav-link" data-scroll-target="#wider-assumptions-about-welfare-and-the-role-of-the-state"><span class="header-section-number">4.3</span> Wider assumptions about welfare and the role of the state</a></li>
+  </ul></li>
+  <li><a href="#what-are-the-potential-benefits-of-ai-in-welfare-systems" id="toc-what-are-the-potential-benefits-of-ai-in-welfare-systems" class="nav-link" data-scroll-target="#what-are-the-potential-benefits-of-ai-in-welfare-systems"><span class="header-section-number">5</span> What are the potential benefits of AI in welfare systems?</a>
+  <ul class="collapse">
+  <li><a href="#administrative-efficiency" id="toc-administrative-efficiency" class="nav-link" data-scroll-target="#administrative-efficiency"><span class="header-section-number">5.1</span> Administrative efficiency</a></li>
+  <li><a href="#access-to-information-and-services" id="toc-access-to-information-and-services" class="nav-link" data-scroll-target="#access-to-information-and-services"><span class="header-section-number">5.2</span> Access to information and services</a></li>
+  <li><a href="#identifying-errors-and-supporting-oversight" id="toc-identifying-errors-and-supporting-oversight" class="nav-link" data-scroll-target="#identifying-errors-and-supporting-oversight"><span class="header-section-number">5.3</span> Identifying errors and supporting oversight</a></li>
+  </ul></li>
+  <li><a href="#what-risks-do-automated-welfare-systems-pose" id="toc-what-risks-do-automated-welfare-systems-pose" class="nav-link" data-scroll-target="#what-risks-do-automated-welfare-systems-pose"><span class="header-section-number">6</span> What risks do automated welfare systems pose?</a>
+  <ul class="collapse">
+  <li><a href="#discrimination-and-unequal-treatment" id="toc-discrimination-and-unequal-treatment" class="nav-link" data-scroll-target="#discrimination-and-unequal-treatment"><span class="header-section-number">6.1</span> Discrimination and unequal treatment</a></li>
+  <li><a href="#exclusion-and-barriers-to-access" id="toc-exclusion-and-barriers-to-access" class="nav-link" data-scroll-target="#exclusion-and-barriers-to-access"><span class="header-section-number">6.2</span> Exclusion and barriers to access</a></li>
+  <li><a href="#transparency-and-accountability" id="toc-transparency-and-accountability" class="nav-link" data-scroll-target="#transparency-and-accountability"><span class="header-section-number">6.3</span> Transparency and accountability</a></li>
+  <li><a href="#automation-bias-and-institutional-responsibility" id="toc-automation-bias-and-institutional-responsibility" class="nav-link" data-scroll-target="#automation-bias-and-institutional-responsibility"><span class="header-section-number">6.4</span> Automation bias and institutional responsibility</a></li>
+  </ul></li>
+  <li><a href="#how-do-policymakers-caseworkers-and-citizens-perceive-these-systems" id="toc-how-do-policymakers-caseworkers-and-citizens-perceive-these-systems" class="nav-link" data-scroll-target="#how-do-policymakers-caseworkers-and-citizens-perceive-these-systems"><span class="header-section-number">7</span> How do policymakers, caseworkers and citizens perceive these systems?</a>
+  <ul class="collapse">
+  <li><a href="#policymakers-efficiency-modernisation-and-public-accountability" id="toc-policymakers-efficiency-modernisation-and-public-accountability" class="nav-link" data-scroll-target="#policymakers-efficiency-modernisation-and-public-accountability"><span class="header-section-number">7.1</span> Policymakers: efficiency, modernisation and public accountability</a></li>
+  <li><a href="#caseworkers-assistance-or-constraint" id="toc-caseworkers-assistance-or-constraint" class="nav-link" data-scroll-target="#caseworkers-assistance-or-constraint"><span class="header-section-number">7.2</span> Caseworkers: assistance or constraint?</a></li>
+  <li><a href="#citizens-convenience-uncertainty-and-trust" id="toc-citizens-convenience-uncertainty-and-trust" class="nav-link" data-scroll-target="#citizens-convenience-uncertainty-and-trust"><span class="header-section-number">7.3</span> Citizens: convenience, uncertainty and trust</a></li>
+  </ul></li>
+  <li><a href="#how-could-these-systems-be-governed-to-reduce-risks" id="toc-how-could-these-systems-be-governed-to-reduce-risks" class="nav-link" data-scroll-target="#how-could-these-systems-be-governed-to-reduce-risks"><span class="header-section-number">8</span> How could these systems be governed to reduce risks?</a>
+  <ul class="collapse">
+  <li><a href="#transparency-before-deployment-and-during-use" id="toc-transparency-before-deployment-and-during-use" class="nav-link" data-scroll-target="#transparency-before-deployment-and-during-use"><span class="header-section-number">8.1</span> Transparency before deployment and during use</a></li>
+  <li><a href="#meaningful-human-review-and-accessible-appeals" id="toc-meaningful-human-review-and-accessible-appeals" class="nav-link" data-scroll-target="#meaningful-human-review-and-accessible-appeals"><span class="header-section-number">8.2</span> Meaningful human review and accessible appeals</a></li>
+  <li><a href="#independent-audits-and-ongoing-evaluation" id="toc-independent-audits-and-ongoing-evaluation" class="nav-link" data-scroll-target="#independent-audits-and-ongoing-evaluation"><span class="header-section-number">8.3</span> Independent audits and ongoing evaluation</a></li>
+  <li><a href="#practical-limits-and-institutional-trade-offs" id="toc-practical-limits-and-institutional-trade-offs" class="nav-link" data-scroll-target="#practical-limits-and-institutional-trade-offs"><span class="header-section-number">8.4</span> Practical limits and institutional trade-offs</a></li>
+  </ul></li>
+  <li><a href="#should-governments-rely-on-ai-for-welfare-distribution" id="toc-should-governments-rely-on-ai-for-welfare-distribution" class="nav-link" data-scroll-target="#should-governments-rely-on-ai-for-welfare-distribution"><span class="header-section-number">9</span> Should governments rely on AI for welfare distribution?</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">10</span> References</a></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<section id="introduction" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
+<p>Imagine losing your job and applying for welfare support, only to discover that key parts of your application are being assessed by an automated system. This is increasingly plausible. Governments have adopted digital tools in response to administrative pressures, the demand for more efficient public services and wider programmes of state digitisation <span class="citation" data-cites="oecd_digital_2016 jurek_use_2024 alston_philip_digital_2019">(<a href="#ref-alston_philip_digital_2019" role="doc-biblioref">Alston, 2019</a>; <a href="#ref-jurek_use_2024" role="doc-biblioref">Jurek, 2024</a>; <a href="#ref-oecd_digital_2016" role="doc-biblioref">OECD, 2016</a>)</span>.</p>
+<p>Automated welfare systems (AWSs) are not one single technology. They encompass digital systems that collect and process information, automate administrative tasks, predict risk and shape how people access public support. The UN Special Rapporteur on extreme poverty describes the digital welfare state as one in which digital data and technologies are used to automate, predict, identify, surveil, detect, target and punish welfare recipients <span class="citation" data-cites="alston_philip_digital_2019">(<a href="#ref-alston_philip_digital_2019" role="doc-biblioref">Alston, 2019</a>)</span>. The central issue is therefore not simply whether governments use technology, but <strong>which decisions are automated, how systems are designed, and what opportunities people have to understand and challenge their effects</strong>.</p>
+<p>This paper examines the main types of automated welfare systems and the algorithms that may underpin them. It then considers the assumptions, benefits and risks associated with their use, before assessing the perspectives of policymakers, caseworkers and citizens. It argues that digital tools can improve some administrative processes, but that their use in high-stakes eligibility and fraud decisions requires much stronger limits. In particular, systems that generate suspicion or influence access to essential support should not be allowed to replace individual assessment and accountable human judgement.</p>
+</section>
+<section id="what-are-automated-welfare-systems-and-where-are-they-used" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> What are automated welfare systems, and where are they used?</h1>
+<p>A useful starting point is to distinguish between three broad <strong>functional categories</strong> of automated welfare systems. These categories describe what a system does; they do not necessarily identify the particular algorithm or software used to do it.</p>
+<section id="three-functional-categories" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="three-functional-categories"><span class="header-section-number">2.1</span> Three functional categories</h2>
+<p><strong>Rule-based administrative systems</strong> apply predetermined rules to information supplied by applicants or held by government. They operate through fixed conditions, often expressed as “if–then” instructions. For example, a system might check whether reported income falls below an eligibility threshold or calculate a payment according to a statutory formula. These systems can automate routine administration without using machine learning. Examples discussed in the literature include automated elements of Sweden’s parental-benefit administration and Ontario’s Social Assistance Management System (SAMS) <span class="citation" data-cites="enqvist_rule-based_2024 zalnieriute_automated_2023 jurek_use_2024">(<a href="#ref-zalnieriute_automated_2023" role="doc-biblioref">Carney, 2023</a>; <a href="#ref-enqvist_rule-based_2024" role="doc-biblioref">Enqvist, 2024</a>; <a href="#ref-jurek_use_2024" role="doc-biblioref">Jurek, 2024</a>)</span>.</p>
+<p><strong>Risk-scoring and profiling systems</strong> use data to estimate the likelihood of an outcome, such as an inaccurate claim or suspected fraud. They may rank cases for further investigation or help officials prioritise work. Unlike a fixed eligibility rule, a statistical model identifies patterns in historical data and applies them to new cases. Examples include Rotterdam’s “Suspicion Machine”, the Dutch childcare-benefits risk system and the UK’s Department for Work and Pensions (DWP) Universal Credit fraud-risk model <span class="citation" data-cites="braun_justin-casimir_how_2023 seldam_bjorn_dutch_2021 booth_robert_revealed_2024 bandhakavi_uks_2024">(<a href="#ref-bandhakavi_uks_2024" role="doc-biblioref">Bandhakavi, 2024</a>; <a href="#ref-booth_robert_revealed_2024" role="doc-biblioref">Booth, 2024</a>; <a href="#ref-braun_justin-casimir_how_2023" role="doc-biblioref">Braun, 2023</a>; <a href="#ref-seldam_bjorn_dutch_2021" role="doc-biblioref">Seldam &amp; Brenninkmeijer, 2021</a>)</span>.</p>
+<p><strong>Digital support interfaces</strong> shape how people interact with welfare services without necessarily making eligibility or fraud decisions. They include online application portals, digital identity systems, chatbots and electronic payment or identification tools. Examples discussed in the literature include Australia’s National Disability Insurance Scheme (NDIS) virtual-assistant work and India’s Aadhaar identity infrastructure <span class="citation" data-cites="zalnieriute_automated_2023 oecd_digital_2016 alston_philip_digital_2019">(<a href="#ref-alston_philip_digital_2019" role="doc-biblioref">Alston, 2019</a>; <a href="#ref-zalnieriute_automated_2023" role="doc-biblioref">Carney, 2023</a>; <a href="#ref-oecd_digital_2016" role="doc-biblioref">OECD, 2016</a>)</span>.</p>
+<p>These categories can overlap. A digital portal may collect information that is subsequently processed by a rule-based eligibility tool or a risk-scoring model. It is therefore important not to treat every digital welfare service as an AI system, or to assume that every automated decision uses machine learning.</p>
+</section>
+<section id="international-examples" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="international-examples"><span class="header-section-number">2.2</span> International examples</h2>
+<p>Table 1 illustrates the variety of functions performed by automated welfare systems. It is a functional overview: the descriptions do not imply that every listed system uses machine learning.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Region</th>
+<th style="text-align: left;">Country</th>
+<th style="text-align: left;">System or example</th>
+<th style="text-align: left;">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Europe</td>
+<td style="text-align: left;">United Kingdom</td>
+<td style="text-align: left;">DWP Universal Credit fraud-risk model</td>
+<td style="text-align: left;">Identifies claims for potential fraud investigation.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Europe</td>
+<td style="text-align: left;">Netherlands</td>
+<td style="text-align: left;">SyRI</td>
+<td style="text-align: left;">Combined datasets to identify indicators of potential social-security or tax-related fraud.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Europe</td>
+<td style="text-align: left;">Netherlands</td>
+<td style="text-align: left;">Rotterdam “Suspicion Machine”</td>
+<td style="text-align: left;">Used data to estimate welfare-fraud risk and identify cases for scrutiny.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Europe</td>
+<td style="text-align: left;">Netherlands</td>
+<td style="text-align: left;">Childcare-benefits risk system</td>
+<td style="text-align: left;">Used risk indicators in the assessment of childcare-benefit applications.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Europe</td>
+<td style="text-align: left;">Sweden</td>
+<td style="text-align: left;">Automated parental-benefit administration</td>
+<td style="text-align: left;">Automates elements of eligibility assessment and payment administration.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Europe</td>
+<td style="text-align: left;">Denmark</td>
+<td style="text-align: left;">Digital welfare portals</td>
+<td style="text-align: left;">Integrates digital access to public services.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Oceania</td>
+<td style="text-align: left;">Australia</td>
+<td style="text-align: left;">Centrelink and Robodebt</td>
+<td style="text-align: left;">Digital income-matching and automated debt-recovery processes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oceania</td>
+<td style="text-align: left;">Australia</td>
+<td style="text-align: left;">NDIS virtual assistants</td>
+<td style="text-align: left;">Supports client interaction and access to information.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">North America</td>
+<td style="text-align: left;">Canada (Ontario)</td>
+<td style="text-align: left;">Social Assistance Management System (SAMS)</td>
+<td style="text-align: left;">Supports social-assistance administration, including eligibility and payments.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">South Asia</td>
+<td style="text-align: left;">India</td>
+<td style="text-align: left;">Aadhaar</td>
+<td style="text-align: left;">Provides a digital identity infrastructure used in access to public services.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Africa</td>
+<td style="text-align: left;">Kenya</td>
+<td style="text-align: left;">Huduma Namba</td>
+<td style="text-align: left;">National digital identity initiative intended to support access to services.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Africa</td>
+<td style="text-align: left;">South Africa</td>
+<td style="text-align: left;">SASSA biometric systems</td>
+<td style="text-align: left;">Supports identity and payment verification.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">South America</td>
+<td style="text-align: left;">Brazil</td>
+<td style="text-align: left;">INSS benefit-automation processes</td>
+<td style="text-align: left;">Automates elements of benefit processing and case prioritisation.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 1. Illustrative international examples of digital and automated welfare systems. The systems differ in purpose and technical design; inclusion in this table does not mean that each is an AI or machine-learning system.</em> <span class="citation" data-cites="alston_philip_digital_2019 braun_justin-casimir_how_2023 booth_robert_revealed_2024 zalnieriute_automated_2023 jurek_use_2024 nicolas_balancing_2024 oecd_digital_2016 seldam_bjorn_dutch_2021">(<a href="#ref-alston_philip_digital_2019" role="doc-biblioref">Alston, 2019</a>; <a href="#ref-booth_robert_revealed_2024" role="doc-biblioref">Booth, 2024</a>; <a href="#ref-braun_justin-casimir_how_2023" role="doc-biblioref">Braun, 2023</a>; <a href="#ref-zalnieriute_automated_2023" role="doc-biblioref">Carney, 2023</a>; <a href="#ref-jurek_use_2024" role="doc-biblioref">Jurek, 2024</a>; <a href="#ref-nicolas_balancing_2024" role="doc-biblioref">Nicolas &amp; Sampaio, 2024</a>; <a href="#ref-oecd_digital_2016" role="doc-biblioref">OECD, 2016</a>; <a href="#ref-seldam_bjorn_dutch_2021" role="doc-biblioref">Seldam &amp; Brenninkmeijer, 2021</a>)</span></p>
+<p>Taken together, these examples show that automation can enter welfare administration at several stages: identity verification, application processing, payment administration, communication and fraud investigation. The distinction matters because the consequences of an error vary considerably. A poorly functioning appointment reminder is inconvenient; an incorrect fraud assessment or eligibility decision can threaten a person’s income and security.</p>
+</section>
+</section>
+<section id="which-algorithms-may-be-used-and-how-do-they-work" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Which algorithms may be used, and how do they work?</h1>
+<p>The functional categories above describe the role of a system. This section considers the <strong>algorithmic techniques</strong> that may be used within those systems. A single system can combine several techniques, and the literature does not establish that every algorithm discussed below is used by every country or example in Table 1. The methods should therefore be understood as a general overview of the algorithmic landscape, not as a definitive technical description of each named government system.</p>
+<section id="supervised-learning-predicting-from-labelled-examples" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="supervised-learning-predicting-from-labelled-examples"><span class="header-section-number">3.1</span> Supervised learning: predicting from labelled examples</h2>
+<p>Supervised learning uses historical examples in which an outcome is already labelled. A model learns statistical relationships between input variables and those recorded outcomes, then applies the learned relationships to new cases.</p>
+<p><strong>Logistic regression</strong> is a statistical method often used for binary classification. It estimates the probability of an outcome, such as whether a case belongs to a category labelled “fraud” in the training data. The estimate is between zero and one. A decision threshold can then be used to classify or flag a case. The probability is not proof of fraud: it is an estimate based on the data and assumptions used to build the model.</p>
+<p><strong>Decision trees</strong> classify cases through a sequence of questions about input variables. For example, a tree might divide cases according to income, household circumstances or changes in reported information. Each branch leads to a further division or a predicted category. Their branching structure can make them easier to explain than some more complex models, although a large tree can still be difficult to interpret.</p>
+<p><strong>Random forests</strong> combine many decision trees. Each tree produces a prediction, and the model aggregates these predictions to produce a final result. Combining trees can make predictions more stable than relying on a single tree, but the overall model is less straightforward to explain than an individual decision tree.</p>
+<p><strong>Gradient boosting</strong> also combines decision trees, but builds them sequentially. Each new tree is trained to address errors or weaknesses in the current model. Methods such as Gradient Boosting Machines and XGBoost can produce strong predictive performance, but their complexity can make it harder for affected individuals and frontline staff to understand why a particular case was flagged.</p>
+<p>These methods can be used in risk-scoring systems, including tools intended to prioritise cases for human review. However, the fact that a system is used for fraud detection does not, by itself, establish which algorithm it uses. Claims about a named programme’s technical architecture require specific evidence.</p>
+</section>
+<section id="unsupervised-learning-identifying-patterns-without-labelled-outcomes" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="unsupervised-learning-identifying-patterns-without-labelled-outcomes"><span class="header-section-number">3.2</span> Unsupervised learning: identifying patterns without labelled outcomes</h2>
+<p>Unsupervised learning looks for structure in data without relying on a pre-labelled outcome for every example. It can be used to identify unusual records or group similar cases. This can be useful when an agency does not have reliable labels for all cases, but it also creates a risk: unusual does not necessarily mean fraudulent.</p>
+<p><strong>Clustering</strong>, including K-means, groups data points according to similarities in selected variables. K-means assigns observations to a chosen number of clusters, calculates the centre of each cluster and repeatedly reallocates observations until the groupings stabilise. In a welfare context, clustering might identify groups of claims with similar administrative characteristics. It cannot establish that a person has committed fraud simply because their circumstances differ from those of other claimants.</p>
+<p><strong>Isolation Forests</strong> are anomaly-detection methods. They identify observations that are relatively easy to isolate through repeated random partitions of the data. An unusual claim may therefore receive a high anomaly score. Yet an unusual pattern can reflect a legitimate change in circumstances, an atypical household or an error in the underlying records.</p>
+<p><strong>Support Vector Machines (SVMs)</strong> are supervised-learning methods rather than unsupervised anomaly detectors in their standard classification form. They identify a boundary that separates labelled groups in the data. The method can be extended or adapted for anomaly detection, but it should not be treated as interchangeable with clustering or Isolation Forests.</p>
+</section>
+<section id="comparing-the-main-algorithm-families" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="comparing-the-main-algorithm-families"><span class="header-section-number">3.3</span> Comparing the main algorithm families</h2>
+<p>Figure 1 brings together the methods discussed above. It distinguishes <strong>supervised learning</strong>, which learns from labelled examples, from <strong>unsupervised learning</strong>, which identifies patterns without relying on labelled outcomes. The diagram is a conceptual guide to the methods, not a claim that every method is used in a particular national welfare system.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TB
+    A["Algorithmic methods"]
+    A --&gt; B["Supervised learning&lt;br/&gt;Learns from labelled examples"]
+    A --&gt; C["Unsupervised learning&lt;br/&gt;Finds structure in unlabelled data"]
+
+    B --&gt; D["Classification and prediction"]
+    D --&gt; E["Logistic regression"]
+    D --&gt; F["Decision trees"]
+    F --&gt; G["Random forests"]
+    F --&gt; H["Gradient boosting"]
+    D --&gt; I["Support Vector Machines"]
+
+    C --&gt; J["Pattern identification"]
+    J --&gt; K["Clustering&lt;br/&gt;(e.g. K-means)"]
+    J --&gt; L["Anomaly detection&lt;br/&gt;(e.g. Isolation Forest)"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><em>Figure 1. Overview of algorithm families discussed in this paper. Random forests and gradient boosting are ensemble methods built from decision trees. Support Vector Machines are shown under supervised learning in their standard classification use; Isolation Forest is shown as an anomaly-detection method.</em></p>
+<p>The distinction is important when interpreting a system’s output. A supervised model estimates or classifies an outcome based on patterns in labelled historical data. An unsupervised method identifies similarity or unusualness in the data. Neither approach independently establishes that a claimant has acted dishonestly. In particular, an anomaly score or cluster assignment should not be treated as proof of fraud.</p>
+</section>
+<section id="from-data-to-administrative-action" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="from-data-to-administrative-action"><span class="header-section-number">3.4</span> From data to administrative action</h2>
+<p>Figure 2 summarises a simplified risk-scoring process. It shows how data are transformed into a model output and potentially into a decision about further scrutiny. The process is not inevitable: a score could be used only to support prioritisation, or it could exert much greater influence over a person’s treatment depending on institutional rules and staff practice.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+    A["Data inputs&lt;br/&gt;Claims, income, household details,&lt;br/&gt;tax and administrative records"] --&gt; B["Feature construction&lt;br/&gt;For example: changes in address,&lt;br/&gt;payment patterns or missing information"]
+    B --&gt; C["Model or rules&lt;br/&gt;Eligibility rules, classification&lt;br/&gt;or anomaly detection"]
+    C --&gt; D["Output&lt;br/&gt;Eligibility result, risk score&lt;br/&gt;or anomaly flag"]
+    D --&gt; E["Human review&lt;br/&gt;Contextual assessment and&lt;br/&gt;verification of evidence"]
+    E --&gt; F["Administrative action&lt;br/&gt;Payment, request for information,&lt;br/&gt;or further investigation"]
+    F --&gt; G["Review and feedback&lt;br/&gt;Appeals, corrections, audits&lt;br/&gt;and model evaluation"]
+    G -.-&gt; C
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><em>Figure 2. A simplified automated-welfare workflow. The diagram distinguishes the model’s output from the administrative action that follows it: a risk score is not itself evidence of wrongdoing. The feedback stage should include scrutiny of errors and appeals, rather than simply feeding past decisions back into the model.</em></p>
+<p>A central design issue is the choice of threshold. A <strong>false positive</strong> occurs when a system flags a claim as suspicious even though it is legitimate. A <strong>false negative</strong> occurs when the system fails to flag a case that does involve fraud. Lowering the threshold may identify more potentially fraudulent cases, but it can also increase the number of legitimate claimants wrongly flagged. Raising it may reduce unnecessary investigations while allowing more fraud to go undetected. These are not merely technical trade-offs: they distribute costs and risks between government and welfare recipients. In a high-stakes context, the consequences of a false positive may be particularly severe for someone dependent on timely support.</p>
+</section>
+</section>
+<section id="what-assumptions-are-embedded-in-these-models-and-are-they-fair" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> What assumptions are embedded in these models, and are they fair?</h1>
+<p>Automated systems do not need to be explicitly programmed with a social or political philosophy to reflect assumptions about individuals and society. Those assumptions can enter through policy objectives, the selection of variables, the construction of training data, the definition of a successful prediction and the institutional context in which outputs are used. As a result, statistical patterns can reproduce existing administrative priorities and inequalities rather than neutrally describing the world.</p>
+<section id="risk-poverty-and-the-rotterdam-suspicion-machine" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="risk-poverty-and-the-rotterdam-suspicion-machine"><span class="header-section-number">4.1</span> Risk, poverty and the Rotterdam “Suspicion Machine”</h2>
+<p>The Rotterdam “Suspicion Machine” illustrates how socioeconomic characteristics can become indicators of suspected fraud. The investigation into the model identified variables associated with characteristics including age, language proficiency, family circumstances and neighbourhood. Such variables may correlate with patterns in historical administrative data, but correlation does not establish that an individual is more likely to commit fraud <span class="citation" data-cites="braun_justin-casimir_how_2023">(<a href="#ref-braun_justin-casimir_how_2023" role="doc-biblioref">Braun, 2023</a>)</span>.</p>
+<p>The fairness problem is that structural disadvantage can be treated as a proxy for suspicious behaviour. Living in a deprived area, having limited proficiency in the national language or being a single parent may reflect social and economic circumstances rather than dishonesty. If historical investigations concentrated on particular communities, the resulting data may also contain more recorded suspicions for those groups. A model trained on those records can reproduce the pattern, potentially reinforcing the original targeting.</p>
+<p>The issue is therefore not that statistical models independently invent assumptions. Rather, policy priorities and institutional practices influence which data are collected and which outcomes count as evidence of risk. The model can then make those choices appear objective because they are expressed as numerical predictions <span class="citation" data-cites="alston_philip_digital_2019 braun_justin-casimir_how_2023">(<a href="#ref-alston_philip_digital_2019" role="doc-biblioref">Alston, 2019</a>; <a href="#ref-braun_justin-casimir_how_2023" role="doc-biblioref">Braun, 2023</a>)</span>.</p>
+</section>
+<section id="nationality-administrative-irregularity-and-the-dutch-childcare-benefits-scandal" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="nationality-administrative-irregularity-and-the-dutch-childcare-benefits-scandal"><span class="header-section-number">4.2</span> Nationality, administrative irregularity and the Dutch childcare-benefits scandal</h2>
+<p>The Dutch childcare-benefits scandal demonstrates the consequences of treating administrative indicators as evidence of wrongdoing. The system’s use of nationality-related information and other risk indicators contributed to discriminatory scrutiny of families. Administrative irregularities, including missing or inconsistent documentation, could be interpreted as signs of fraud rather than as issues requiring clarification. The scandal exposed how automated enforcement, institutional assumptions and inadequate opportunities for redress can combine to cause severe harm <span class="citation" data-cites="seldam_bjorn_dutch_2021 alston_philip_digital_2019">(<a href="#ref-alston_philip_digital_2019" role="doc-biblioref">Alston, 2019</a>; <a href="#ref-seldam_bjorn_dutch_2021" role="doc-biblioref">Seldam &amp; Brenninkmeijer, 2021</a>)</span>.</p>
+<p>Three assumptions are particularly important. First, that nationality or migration-related information is a legitimate proxy for fraud risk. Second, that historical investigation outcomes provide reliable labels for future predictions, even where past investigations may themselves have been biased. Third, that irregularities in records indicate intentional non-compliance rather than administrative error, complexity or an individual’s difficult circumstances.</p>
+<p>These assumptions are not defensible grounds for imposing penalties. A model cannot reliably infer intent from a missing document or a statistical association. In high-stakes welfare decisions, the state must establish the relevant facts and give individuals a meaningful opportunity to explain their circumstances.</p>
+</section>
+<section id="wider-assumptions-about-welfare-and-the-role-of-the-state" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="wider-assumptions-about-welfare-and-the-role-of-the-state"><span class="header-section-number">4.3</span> Wider assumptions about welfare and the role of the state</h2>
+<p>Beyond discrimination, automated welfare systems can embed broader assumptions:</p>
+<ul>
+<li><strong>Efficiency:</strong> that faster processing and lower administrative costs should be prioritised, even where individual cases require time and discretion.</li>
+<li><strong>Deservingness and compliance:</strong> that claimants can be assessed through measurable indicators of whether they meet an administrative ideal of responsible behaviour.</li>
+<li><strong>Data completeness:</strong> that information held by government is accurate, current and sufficiently representative of a person’s circumstances.</li>
+<li><strong>Surveillance and deterrence:</strong> that more extensive monitoring is a legitimate way to prevent fraud, even when it affects privacy and trust.</li>
+<li><strong>Standardisation:</strong> that people with apparently similar records can be treated in similar ways, despite differences that may matter to their eligibility or needs.</li>
+</ul>
+<p>These assumptions are not necessarily unreasonable in every context. Public agencies have legitimate responsibilities to administer public funds, prevent fraud and process applications consistently. However, the assumptions become unfair when efficiency or fraud prevention is treated as more important than accuracy, dignity, privacy and the right to challenge an adverse decision. As Carney argues in the Australian context, automated systems can undervalue complexity, discretion and individual circumstances <span class="citation" data-cites="zalnieriute_automated_2023">(<a href="#ref-zalnieriute_automated_2023" role="doc-biblioref">Carney, 2023</a>)</span>.</p>
+</section>
+</section>
+<section id="what-are-the-potential-benefits-of-ai-in-welfare-systems" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> What are the potential benefits of AI in welfare systems?</h1>
+<p>The potential benefits are real, but they depend on the function of the technology and the way it is implemented.</p>
+<section id="administrative-efficiency" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="administrative-efficiency"><span class="header-section-number">5.1</span> Administrative efficiency</h2>
+<p>Automation can reduce the time staff spend on repetitive tasks, such as checking information, processing routine updates and managing applications. This may shorten waiting times and allow caseworkers to devote more attention to cases requiring judgement or additional support. Digital systems can also help public agencies allocate limited staff resources more efficiently <span class="citation" data-cites="oecd_digital_2016">(<a href="#ref-oecd_digital_2016" role="doc-biblioref">OECD, 2016</a>)</span>.</p>
+<p>Ontario’s SAMS was intended to automate parts of social-assistance administration, while research on Brazil’s benefit-processing systems considers the potential for automation to speed up the granting of benefits <span class="citation" data-cites="zalnieriute_automated_2023 nicolas_balancing_2024">(<a href="#ref-zalnieriute_automated_2023" role="doc-biblioref">Carney, 2023</a>; <a href="#ref-nicolas_balancing_2024" role="doc-biblioref">Nicolas &amp; Sampaio, 2024</a>)</span>. However, these examples also show why efficiency should be evaluated in practice rather than assumed from the introduction of new technology.</p>
+</section>
+<section id="access-to-information-and-services" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="access-to-information-and-services"><span class="header-section-number">5.2</span> Access to information and services</h2>
+<p>Digital portals and virtual assistants can make information available outside conventional office hours. Automated reminders may help claimants keep track of appointments or submit documents, while online services can reduce the need to travel or wait for routine updates <span class="citation" data-cites="oecd_digital_2016 zalnieriute_automated_2023">(<a href="#ref-zalnieriute_automated_2023" role="doc-biblioref">Carney, 2023</a>; <a href="#ref-oecd_digital_2016" role="doc-biblioref">OECD, 2016</a>)</span>.</p>
+<p>These benefits are particularly relevant when systems are accessible, reliable and supported by non-digital alternatives. A service that is available online at all times is not necessarily accessible to someone without a suitable device, reliable internet access or the ability to use the interface.</p>
+</section>
+<section id="identifying-errors-and-supporting-oversight" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="identifying-errors-and-supporting-oversight"><span class="header-section-number">5.3</span> Identifying errors and supporting oversight</h2>
+<p>Data analysis may help agencies identify inconsistencies, detect some forms of fraud and prioritise cases for further examination. Used carefully, risk tools could support caseworkers by directing attention towards records that merit verification. The potential benefit is not that a model can determine guilt, but that it may help staff organise large volumes of information.</p>
+<p>However, the same systems can generate false suspicions and divert resources towards investigating legitimate claimants. The relevant question is therefore whether a tool improves the quality of administration overall, including the costs of errors, appeals and exclusion—not simply whether it processes more cases.</p>
+</section>
+</section>
+<section id="what-risks-do-automated-welfare-systems-pose" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> What risks do automated welfare systems pose?</h1>
+<section id="discrimination-and-unequal-treatment" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="discrimination-and-unequal-treatment"><span class="header-section-number">6.1</span> Discrimination and unequal treatment</h2>
+<p>Biased training data and inappropriate variables can lead systems to scrutinise some groups more heavily than others. In Rotterdam, the Suspicion Machine raised concerns about the treatment of people with characteristics associated with socioeconomic disadvantage <span class="citation" data-cites="braun_justin-casimir_how_2023">(<a href="#ref-braun_justin-casimir_how_2023" role="doc-biblioref">Braun, 2023</a>)</span>. In the Netherlands, the childcare-benefits scandal demonstrated the consequences of discriminatory risk assessment and enforcement <span class="citation" data-cites="seldam_bjorn_dutch_2021">(<a href="#ref-seldam_bjorn_dutch_2021" role="doc-biblioref">Seldam &amp; Brenninkmeijer, 2021</a>)</span>.</p>
+<p>Discrimination can also occur through proxy variables. Even where a system does not directly use a protected characteristic, information such as postcode, language proficiency or employment history may correlate with it. This makes it insufficient to check only whether sensitive variables have been removed. Agencies must also examine how combinations of apparently neutral variables affect different groups <span class="citation" data-cites="amnesty_international_toronto_2018 alston_philip_digital_2019">(<a href="#ref-alston_philip_digital_2019" role="doc-biblioref">Alston, 2019</a>; <a href="#ref-amnesty_international_toronto_2018" role="doc-biblioref">Amnesty International, 2018</a>)</span>.</p>
+</section>
+<section id="exclusion-and-barriers-to-access" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="exclusion-and-barriers-to-access"><span class="header-section-number">6.2</span> Exclusion and barriers to access</h2>
+<p>Digitisation can exclude people who cannot easily use online services. People with disabilities may encounter inaccessible interfaces, while people without reliable internet access, suitable devices or digital skills may struggle to complete applications or provide required information. Amnesty International has raised concerns about the effects of government technology systems on disabled people and other marginalised groups in the UK <span class="citation" data-cites="amnesty_international_uk_2025">(<a href="#ref-amnesty_international_uk_2025" role="doc-biblioref">Amnesty International, 2025</a>)</span>.</p>
+<p>Errors can also arise when automated processes rely on incomplete or inaccurate records. Brazil’s experience illustrates how automation may speed up benefit processing while also creating new barriers and increasing the risk of automatic denials <span class="citation" data-cites="nicolas_balancing_2024">(<a href="#ref-nicolas_balancing_2024" role="doc-biblioref">Nicolas &amp; Sampaio, 2024</a>)</span>. In Australia, Robodebt demonstrated the serious consequences of flawed income-averaging and debt-recovery practices <span class="citation" data-cites="zalnieriute_automated_2023">(<a href="#ref-zalnieriute_automated_2023" role="doc-biblioref">Carney, 2023</a>)</span>. These examples show that efficiency gains can be outweighed when people are incorrectly denied support or required to challenge decisions they did not cause.</p>
+</section>
+<section id="transparency-and-accountability" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="transparency-and-accountability"><span class="header-section-number">6.3</span> Transparency and accountability</h2>
+<p>People affected by automated decisions may not know that a model has been used, what information it considered or how to challenge its output. The Rotterdam system’s methods became the subject of public scrutiny through investigative work, while reporting on the UK’s DWP model raised concerns about bias and transparency <span class="citation" data-cites="braun_justin-casimir_how_2023 booth_robert_revealed_2024 bandhakavi_uks_2024">(<a href="#ref-bandhakavi_uks_2024" role="doc-biblioref">Bandhakavi, 2024</a>; <a href="#ref-booth_robert_revealed_2024" role="doc-biblioref">Booth, 2024</a>; <a href="#ref-braun_justin-casimir_how_2023" role="doc-biblioref">Braun, 2023</a>)</span>.</p>
+<p>A further problem arises when public authorities rely on private suppliers or complex models whose operation is difficult to explain. If a claimant cannot understand why their case was flagged, it becomes harder to correct inaccurate information or contest an adverse decision. Transparency is therefore not simply a matter of publishing technical documentation: it must provide information that is meaningful to citizens and frontline staff <span class="citation" data-cites="alston_philip_digital_2019 diakopoulos_accountability_2016">(<a href="#ref-alston_philip_digital_2019" role="doc-biblioref">Alston, 2019</a>; <a href="#ref-diakopoulos_accountability_2016" role="doc-biblioref">Diakopoulos, 2016</a>)</span>.</p>
+</section>
+<section id="automation-bias-and-institutional-responsibility" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="automation-bias-and-institutional-responsibility"><span class="header-section-number">6.4</span> Automation bias and institutional responsibility</h2>
+<p>Even when a system formally provides advice rather than making a final decision, its output can exert considerable influence. Caseworkers may feel pressure to follow a score, especially when workloads are high or managers treat algorithmic recommendations as authoritative. This is often described as automation bias: the tendency to give automated outputs more weight than independent judgement.</p>
+<p>The problem is institutional as well as technical. Human oversight is not meaningful if staff lack time, training, authority or access to the information needed to challenge a recommendation. Evidence from welfare-system implementations suggests that digital systems can sometimes increase rather than reduce administrative burdens, particularly when they malfunction or generate large numbers of appeals <span class="citation" data-cites="zalnieriute_automated_2023 amnesty_international_uk_2025">(<a href="#ref-amnesty_international_uk_2025" role="doc-biblioref">Amnesty International, 2025</a>; <a href="#ref-zalnieriute_automated_2023" role="doc-biblioref">Carney, 2023</a>)</span>.</p>
+</section>
+</section>
+<section id="how-do-policymakers-caseworkers-and-citizens-perceive-these-systems" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> How do policymakers, caseworkers and citizens perceive these systems?</h1>
+<p>The perspectives of policymakers, caseworkers and welfare recipients often differ because each group experiences the systems in a different way.</p>
+<section id="policymakers-efficiency-modernisation-and-public-accountability" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="policymakers-efficiency-modernisation-and-public-accountability"><span class="header-section-number">7.1</span> Policymakers: efficiency, modernisation and public accountability</h2>
+<p>Policymakers may view automation as a way to modernise public administration, reduce costs, process applications more quickly and identify potential fraud. The OECD’s work on digital government describes the potential for digital strategies to improve public-service productivity, while UK reporting has documented government interest in using AI to detect welfare fraud <span class="citation" data-cites="oecd_digital_2016 bandhakavi_uks_2024 booth_robert_revealed_2024">(<a href="#ref-bandhakavi_uks_2024" role="doc-biblioref">Bandhakavi, 2024</a>; <a href="#ref-booth_robert_revealed_2024" role="doc-biblioref">Booth, 2024</a>; <a href="#ref-oecd_digital_2016" role="doc-biblioref">OECD, 2016</a>)</span>.</p>
+<p>However, governments also face responsibility for protecting rights and maintaining public trust. The Dutch childcare-benefits scandal illustrates how the political case for fraud prevention can collapse when enforcement systems produce widespread and discriminatory harm. Modernisation cannot be treated as a sufficient justification for deploying a system.</p>
+</section>
+<section id="caseworkers-assistance-or-constraint" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="caseworkers-assistance-or-constraint"><span class="header-section-number">7.2</span> Caseworkers: assistance or constraint?</h2>
+<p>Caseworkers may welcome tools that reduce repetitive administration and help them manage large caseloads. Digital systems can make information easier to retrieve and support routine processing <span class="citation" data-cites="oecd_digital_2016 zalnieriute_automated_2023">(<a href="#ref-zalnieriute_automated_2023" role="doc-biblioref">Carney, 2023</a>; <a href="#ref-oecd_digital_2016" role="doc-biblioref">OECD, 2016</a>)</span>.</p>
+<p>Yet their experience can be more complicated. Poorly implemented systems may create additional work, while risk scores can constrain professional judgement if staff are expected to follow them. A caseworker may recognise that a claimant’s circumstances do not fit the model’s assumptions but lack the time, training or organisational support to challenge its output. Human involvement is therefore not automatically a safeguard; it depends on whether staff have genuine authority and practical capacity to intervene.</p>
+</section>
+<section id="citizens-convenience-uncertainty-and-trust" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="citizens-convenience-uncertainty-and-trust"><span class="header-section-number">7.3</span> Citizens: convenience, uncertainty and trust</h2>
+<p>Some citizens may appreciate online access, reminders and faster routine processing. These services can make it easier to obtain information without visiting an office or waiting for a staff member <span class="citation" data-cites="oecd_digital_2016">(<a href="#ref-oecd_digital_2016" role="doc-biblioref">OECD, 2016</a>)</span>.</p>
+<p>However, recipients bear the direct consequences of errors. They may be unable to understand why they have been flagged, may struggle to correct inaccurate records or may feel that they are being treated as potential fraudsters rather than individuals seeking support. The Dutch childcare-benefits scandal and concerns about the UK’s fraud-risk model illustrate how opaque systems can undermine trust <span class="citation" data-cites="seldam_bjorn_dutch_2021 booth_robert_revealed_2024">(<a href="#ref-booth_robert_revealed_2024" role="doc-biblioref">Booth, 2024</a>; <a href="#ref-seldam_bjorn_dutch_2021" role="doc-biblioref">Seldam &amp; Brenninkmeijer, 2021</a>)</span>. People who face digital-access barriers may also experience the system as a new obstacle rather than an improvement.</p>
+<p>The perspectives are therefore not necessarily irreconcilable, but they are not automatically aligned. Policymakers may measure success through speed and cost, caseworkers through whether tools help them do their jobs, and citizens through whether decisions are fair, understandable and open to challenge. A system that performs well against the first measure may still fail the other two.</p>
+</section>
+</section>
+<section id="how-could-these-systems-be-governed-to-reduce-risks" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> How could these systems be governed to reduce risks?</h1>
+<p>The aim of governance should not be to make every automated system acceptable through a general promise of regulation. Different uses carry different levels of risk. Automating a routine calculation is not equivalent to using a predictive score to trigger an investigation or restrict access to essential support. Safeguards should therefore be proportionate to the consequences of the decision.</p>
+<section id="transparency-before-deployment-and-during-use" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="transparency-before-deployment-and-during-use"><span class="header-section-number">8.1</span> Transparency before deployment and during use</h2>
+<p>Public agencies should disclose when automated tools are used, what role they play in decisions and what kinds of information they process. Public documentation should explain the system’s purpose, the limits of its outputs and the route through which a person can seek an explanation. This should be accessible to claimants as well as technical specialists.</p>
+<p>Transparency has costs: documentation must be maintained, suppliers may resist disclosure and complex models may be difficult to explain fully. Nevertheless, these constraints do not justify withholding the basic information needed for public accountability. Agencies should require disclosure and audit rights as conditions of procurement <span class="citation" data-cites="diakopoulos_accountability_2016 alston_philip_digital_2019">(<a href="#ref-alston_philip_digital_2019" role="doc-biblioref">Alston, 2019</a>; <a href="#ref-diakopoulos_accountability_2016" role="doc-biblioref">Diakopoulos, 2016</a>)</span>.</p>
+</section>
+<section id="meaningful-human-review-and-accessible-appeals" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="meaningful-human-review-and-accessible-appeals"><span class="header-section-number">8.2</span> Meaningful human review and accessible appeals</h2>
+<p>A risk score should not be treated as proof of fraud or as a sufficient reason to suspend or deny support. Before an adverse decision is made, a trained decision-maker should examine the underlying evidence and consider the claimant’s individual circumstances. Staff must have the authority and time to disagree with an automated recommendation.</p>
+<p>Appeals should be available through both digital and non-digital channels. Claimants should be told what information informed the decision, how to correct inaccurate records and how to request a human review. Decisions and reasons should be logged so that agencies can identify recurring problems. Contestability is central to accountability because an explanation is of limited value if the person affected cannot secure a meaningful review <span class="citation" data-cites="diakopoulos_accountability_2016 alston_philip_digital_2019">(<a href="#ref-alston_philip_digital_2019" role="doc-biblioref">Alston, 2019</a>; <a href="#ref-diakopoulos_accountability_2016" role="doc-biblioref">Diakopoulos, 2016</a>)</span>.</p>
+</section>
+<section id="independent-audits-and-ongoing-evaluation" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="independent-audits-and-ongoing-evaluation"><span class="header-section-number">8.3</span> Independent audits and ongoing evaluation</h2>
+<p>Before deployment, agencies should assess data quality, model performance, privacy implications and potential discriminatory effects. Audits should then continue after implementation, because population characteristics, administrative practices and data quality can change over time. Evaluation should consider error rates across relevant groups, the consequences of false positives and false negatives, and whether the system creates disproportionate burdens for particular claimants <span class="citation" data-cites="amnesty_international_toronto_2018 alston_philip_digital_2019">(<a href="#ref-alston_philip_digital_2019" role="doc-biblioref">Alston, 2019</a>; <a href="#ref-amnesty_international_toronto_2018" role="doc-biblioref">Amnesty International, 2018</a>)</span>.</p>
+<p>Audits are not a complete solution. They require independent expertise, access to data, adequate funding and the power to demand changes or suspend a system. An audit that identifies a problem but has no institutional consequences will do little to protect claimants. Governments should therefore publish findings where possible and specify who is responsible for acting on recommendations.</p>
+</section>
+<section id="practical-limits-and-institutional-trade-offs" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="practical-limits-and-institutional-trade-offs"><span class="header-section-number">8.4</span> Practical limits and institutional trade-offs</h2>
+<p>These safeguards require resources. Meaningful human review takes staff time; independent audits require technical and legal expertise; and accessible appeals systems need to be adequately funded. Political pressure to demonstrate efficiency or reduce fraud may also discourage agencies from limiting the use of predictive tools.</p>
+<p>There is also a risk that human review becomes a procedural formality. If staff are overworked or assessed on processing speed, they may continue to defer to automated recommendations. Training must therefore be accompanied by manageable caseloads, clear accountability and an organisational culture in which challenging a system is legitimate.</p>
+<p>Finally, some uses may be too risky to justify. Where a model relies on discriminatory proxies, cannot be adequately explained or produces serious harms that cannot be remedied, the appropriate response may be to suspend or abandon that use rather than attempt to regulate it into acceptability. Governance should preserve beneficial administrative tools where they demonstrably improve services, while setting firm limits on systems that threaten access to essential support.</p>
+</section>
+</section>
+<section id="should-governments-rely-on-ai-for-welfare-distribution" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Should governments rely on AI for welfare distribution?</h1>
+<p>Governments should not rely on AI as an autonomous decision-maker in the distribution of essential welfare support. The evidence discussed here shows that automated systems can reproduce discrimination, obscure responsibility and turn administrative irregularities into grounds for suspicion. The Dutch childcare-benefits scandal and Robodebt demonstrate that these are not merely hypothetical technical risks: flawed systems can have serious consequences for the people who depend on public assistance <span class="citation" data-cites="seldam_bjorn_dutch_2021 zalnieriute_automated_2023">(<a href="#ref-zalnieriute_automated_2023" role="doc-biblioref">Carney, 2023</a>; <a href="#ref-seldam_bjorn_dutch_2021" role="doc-biblioref">Seldam &amp; Brenninkmeijer, 2021</a>)</span>.</p>
+<p>This does not mean that every form of automation should be removed. There is an important distinction between using digital tools to make routine administration more accessible and using predictive models to assess whether individuals deserve support or should be investigated. Automated reminders, accessible portals and carefully tested calculations may improve services. By contrast, risk scores that influence fraud investigations or eligibility decisions can impose disproportionate costs on vulnerable people, particularly when their reasoning is opaque or their data are unreliable.</p>
+<p>My position is therefore conditional, but not neutral: <strong>automation may support welfare administration, but it should not replace accountable human judgement in decisions that threaten a person’s access to essential support.</strong> Governments should demonstrate that a system is necessary, accurate, proportionate and non-discriminatory before deployment. They should also provide independent oversight, meaningful human review and accessible routes to appeal. Where these conditions cannot be met, the system should not be used for that purpose.</p>
+<p>These protections will involve costs and may limit the speed or scale of automation. I consider those costs justified. The purpose of welfare administration is not simply to process cases efficiently or detect as much suspected fraud as possible; it is to provide support fairly and reliably to people who need it. Technology should be judged against that public purpose, rather than treating digitisation as an objective in itself <span class="citation" data-cites="alston_philip_digital_2019 oecd_digital_2016">(<a href="#ref-alston_philip_digital_2019" role="doc-biblioref">Alston, 2019</a>; <a href="#ref-oecd_digital_2016" role="doc-biblioref">OECD, 2016</a>)</span>.</p>
+</section>
+<section id="references" class="level1 unnumbered" data-number="10">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">10 References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-alston_philip_digital_2019" class="csl-entry" role="listitem">
+Alston, P. (2019). <em>Digital welfare states and human rights - report of the special rapporteur on extreme poverty and human rights. <span>OHCHR</span></em>. <a href="https://www.ohchr.org/en/documents/thematic-reports/a74493-digital-welfare-states-and-human-rights-report-special-rapporteur">https://www.ohchr.org/en/documents/thematic-reports/a74493-digital-welfare-states-and-human-rights-report-special-rapporteur</a>
+</div>
+<div id="ref-amnesty_international_toronto_2018" class="csl-entry" role="listitem">
+Amnesty International. (2018). The toronto declaration: Protecting the rights to equality and non-discrimination in machine learning systems. <em>Amnesty International</em>. <a href="https://www.amnesty.org/en/documents/pol30/8447/2018/en/">https://www.amnesty.org/en/documents/pol30/8447/2018/en/</a>
+</div>
+<div id="ref-amnesty_international_uk_2025" class="csl-entry" role="listitem">
+Amnesty International. (2025). <em><span>UK</span>: Government’s unchecked use of tech and <span>AI</span> systems leading to exclusion of people with disabilities and other marginalized groups</em>. <a href="https://www.amnesty.org/en/latest/news/2025/07/uk-governments-unchecked-use-of-tech-and-ai-systems-leading-to-exclusion-of-people-with-disabilities-and-other-marginalized-groups/">https://www.amnesty.org/en/latest/news/2025/07/uk-governments-unchecked-use-of-tech-and-ai-systems-leading-to-exclusion-of-people-with-disabilities-and-other-marginalized-groups/</a>
+</div>
+<div id="ref-bandhakavi_uks_2024" class="csl-entry" role="listitem">
+Bandhakavi, S. (2024). <em><span>UK</span>’s <span>AI</span> system for welfare fraud detection faces criticism over bias and transparency. Tech monitor</em>. <a href="https://www.techmonitor.ai/digital-economy/ai-and-automation/uk-welfare-fraud-ai-system-faces-criticism-over-bias-and-transparency">https://www.techmonitor.ai/digital-economy/ai-and-automation/uk-welfare-fraud-ai-system-faces-criticism-over-bias-and-transparency</a>
+</div>
+<div id="ref-booth_robert_revealed_2024" class="csl-entry" role="listitem">
+Booth, R. (2024). <em>Revealed: Bias found in <span>AI</span> system used to detect <span>UK</span> benefits fraud</em>. <a href="https://www.theguardian.com/society/2024/dec/06/revealed-bias-found-in-ai-system-used-to-detect-uk-benefits">https://www.theguardian.com/society/2024/dec/06/revealed-bias-found-in-ai-system-used-to-detect-uk-benefits</a>
+</div>
+<div id="ref-braun_justin-casimir_how_2023" class="csl-entry" role="listitem">
+Braun, J.-C. (2023). <em>How we evaluated bias in rotterdam’s suspicion machine. Lighthouse reports</em>. <a href="https://www.lighthousereports.com/methodology/suspicion-machine/">https://www.lighthousereports.com/methodology/suspicion-machine/</a>
+</div>
+<div id="ref-zalnieriute_automated_2023" class="csl-entry" role="listitem">
+Carney, T. (2023). The automated welfare state: Challenges for socioeconomic rights of the marginalised. In M. Zalnieriute &amp; Z. Bednarz (Eds.), <em>Money, power, and <span>AI</span>: Automated banks and automated states</em> (pp. 95–115). Cambridge University Press. <a href="https://doi.org/10.1017/9781009334297.009">https://doi.org/10.1017/9781009334297.009</a>
+</div>
+<div id="ref-diakopoulos_accountability_2016" class="csl-entry" role="listitem">
+Diakopoulos, N. (2016). Accountability in algorithmic decision making. <em>Communications of the <span>ACM</span></em>, <em>59</em>(2), 56–62. <a href="https://doi.org/10.1145/2844110">https://doi.org/10.1145/2844110</a>
+</div>
+<div id="ref-enqvist_rule-based_2024" class="csl-entry" role="listitem">
+Enqvist, L. (2024). Rule-based versus <span>AI</span>-driven benefits allocation: <span>GDPR</span> and <span>AIA</span> legal implications and challenges for automation in public social security administration. <em>Information &amp; Communications Technology Law</em>, <em>33</em>(2), 222–246. <a href="https://doi.org/10.1080/13600834.2024.2349835">https://doi.org/10.1080/13600834.2024.2349835</a>
+</div>
+<div id="ref-jurek_use_2024" class="csl-entry" role="listitem">
+Jurek, Ł. (2024). <em>The use of digital technology in the fight against welfare fraud: Comparative analysis of selected national experiences</em>. Publishing House of Wroclaw University of Economics; Business. <a href="https://doi.org/10.15611/2024.96.3.02">https://doi.org/10.15611/2024.96.3.02</a>
+</div>
+<div id="ref-nicolas_balancing_2024" class="csl-entry" role="listitem">
+Nicolas, M. A., &amp; Sampaio, R. C. (2024, September 30). <em>Balancing efficiency and public interest: The impact of <span>AI</span> automation on social benefit provision in brazil</em> [Info:eu-repo/semantics/article]. Alexander von Humboldt Institute for Internet; Society <span>gGmbH</span>. <a href="https://doi.org/10.14763/2024.3.1799">https://doi.org/10.14763/2024.3.1799</a>
+</div>
+<div id="ref-oecd_digital_2016" class="csl-entry" role="listitem">
+OECD. (2016). Digital government strategies for transforming public services in the welfare areas. <em><span>OECD</span> Digital Government Studies</em>. <a href="https://doi.org/10.1787/0d2eff45-en">https://doi.org/10.1787/0d2eff45-en</a>
+</div>
+<div id="ref-seldam_bjorn_dutch_2021" class="csl-entry" role="listitem">
+Seldam, B., &amp; Brenninkmeijer, A. (2021, April 30). <em>The dutch benefits scandal: A cautionary tale for algorithmic enforcement – <span>EU</span> law enforcement</em>. <a href="https://eulawenforcement.com/?p=7941">https://eulawenforcement.com/?p=7941</a>
+</div>
+</div></section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="index_files/libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
